@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buen Sabor Exquisito | Viandas al vacío con envío a todo el país</title>
+<meta name="description" content="Viandas al vacío de todo tipo: carne, pollo, pastas y vegetarianas. Armá tu pedido online y coordiná por WhatsApp. Envíos a todo el país.">
+<style>
+:root{--verde:#5a1f2b;--hoja:#86601c;--crema:#f8f5f1;--blanco:#ffffff;--terra:#a8501a;--tinta:#1c201c;--gris:#5c635b;--borde:#dfe1da;--wa:#128c4b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--crema);color:var(--tinta);line-height:1.55}
+h1,h2,h3,.logo{line-height:1.2;letter-spacing:-.015em}
+a{color:inherit}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--blanco);border-bottom:1px solid var(--borde)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.logo{font-size:1.5rem;font-weight:700;color:var(--verde);text-decoration:none}
+.logo small{display:block;font:500 .7rem system-ui,sans-serif;color:var(--gris)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-size:.95rem}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:8px;padding:12px 22px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;background:var(--terra);color:#fff}
+button:hover,.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid #e8a33d;outline-offset:2px}
+.btn.wa,button.wa{background:var(--wa)}
+.btn.sec{background:transparent;color:#fff;border:2px solid #ffffff90}
+#abrir{padding:9px 16px;background:var(--verde)}
+#contador{background:#fff;color:var(--verde);border-radius:99px;padding:0 8px;margin-left:6px}
+.hero{background:var(--blanco);padding:64px 0;border-bottom:1px solid var(--borde)}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.6vw,3rem);margin-bottom:16px;color:var(--verde)}
+.hero p{font-size:1.12rem;color:var(--gris);max-width:34em;margin-bottom:28px}
+.acciones{display:flex;gap:12px;flex-wrap:wrap}
+.btn.sec{background:transparent;color:var(--verde);border:1.5px solid var(--verde)}
+.resumen{background:var(--crema);border:1px solid var(--borde);border-radius:14px;padding:26px}
+.resumen h2{font-size:1.15rem;text-align:left;margin-bottom:6px}
+.resumen dl div{padding:12px 0;border-top:1px solid var(--borde)}
+.resumen dt{font-weight:600}.resumen dd{color:var(--gris);font-size:.93rem}
+.hero img{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover}
+.franja{background:var(--blanco);border-bottom:1px solid var(--borde);padding:18px 0}
+.franja ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px;font-weight:600;color:var(--verde)}
+section{padding:60px 0}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);color:var(--verde);text-align:center;margin-bottom:8px}
+.bajada{text-align:center;color:var(--gris);margin-bottom:32px}
+.filtros{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filtros button{background:var(--blanco);color:var(--tinta);border:1px solid var(--borde);padding:8px 18px}
+.filtros button[aria-pressed=true]{background:var(--verde);color:#fff;border-color:var(--verde)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.foto{width:100%;aspect-ratio:4/3;object-fit:cover}
+.tipo{font-size:.75rem;font-weight:700;color:var(--hoja);text-transform:uppercase;letter-spacing:.06em}
+.info{padding:18px;display:flex;flex-direction:column;flex:1;gap:8px}
+.info p{color:var(--gris);font-size:.93rem;flex:1}
+.precio{font-size:1.25rem;font-weight:700;color:var(--terra)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px;counter-reset:p;list-style:none}
+.pasos li{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;padding:24px;counter-increment:p}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--hoja);color:#fff;font-weight:700;margin-bottom:12px}
+details{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;padding:15px 18px;max-width:720px;margin:0 auto 10px}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:8px;color:var(--gris)}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.datos>div{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;padding:22px}
+.datos p{color:var(--gris);font-size:.94rem;margin-top:8px}
+.enlace{color:#fff;text-decoration:underline}
+footer{background:var(--verde);color:#fff;padding:36px 0 100px;font-size:.92rem;text-align:center}
+footer details{background:transparent;border-color:#ffffff40;text-align:left;margin-top:20px}
+footer details p{color:#fffc}
+.flotante{position:fixed;right:18px;bottom:18px;z-index:25;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 20px #0005}
+.flotante svg{width:32px;height:32px;fill:#fff}
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,100%);max-width:100%;background:var(--blanco);color:var(--tinta)}
+dialog::backdrop{background:#0008}
+.panel{padding:20px}
+.cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cab button{background:none;color:var(--tinta);font-size:1.6rem;padding:4px 10px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--borde)}
+.item small{display:block;color:var(--gris)}
+.cant{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.cant button{width:34px;height:34px;padding:0;background:var(--crema);color:var(--tinta);border:1px solid var(--borde)}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem;padding:14px 0}
+form{display:grid;gap:10px}
+label{font-size:.85rem;font-weight:600}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--borde);border-radius:10px;background:#fff;color:var(--tinta)}
+.nota{font-size:.82rem;color:var(--gris);text-align:center}
+.aviso{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;white-space:nowrap}
+.aviso.ver{opacity:1}
+@media(max-width:760px){
+ nav a{display:none}
+ .hero{padding:40px 0}.hero .wrap{grid-template-columns:1fr;gap:30px}
+ .pasos,.datos{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#">BSE<small>Buen Sabor Exquisito</small></a>
+  <nav aria-label="Principal">
+    <a href="#menu">Menú</a><a href="#como">Cómo comprar</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+    <button id="abrir" type="button">Carrito<span id="contador">0</span></button>
+  </nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Viandas al vacío de todo tipo</h1>
+    <p>Carne, pollo, pastas y opciones vegetarianas. Elegí tus viandas, envianos el pedido por WhatsApp y coordinamos el pago y el envío. Llegamos a todo el país.</p>
+    <div class="acciones">
+      <a class="btn" href="#menu">Armar mi pedido</a>
+      <a class="btn sec" data-wa href="#">Consultar por WhatsApp</a>
+    </div>
+  </div>
+  <aside class="resumen" id="portada">
+    <h2>Antes de comprar</h2>
+    <dl>
+      <div><dt>Pedido</dt><dd>Lo armás acá y lo enviás por WhatsApp.</dd></div>
+      <div><dt>Pago</dt><dd>No se cobra en la web. Se coordina por chat.</dd></div>
+      <div><dt>Envío</dt><dd>A todo el país. Costo y plazo se confirman antes de pagar.</dd></div>
+    </dl>
+  </aside>
+</div></div>
+
+
+<section id="menu"><div class="wrap">
+  <h2>Elegí tus viandas</h2>
+  <p class="bajada">Sumalas al carrito y confirmás todo por WhatsApp.</p>
+  <div class="filtros" id="filtros">
+    <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+    <button type="button" data-f="carne" aria-pressed="false">Carne</button>
+    <button type="button" data-f="pollo" aria-pressed="false">Pollo</button>
+    <button type="button" data-f="pasta" aria-pressed="false">Pastas</button>
+    <button type="button" data-f="veggie" aria-pressed="false">Vegetarianas</button>
+    <button type="button" data-f="pack" aria-pressed="false">Packs</button>
+  </div>
+  <div class="grilla" id="grilla"></div>
+</div></section>
+
+<section id="como"><div class="wrap">
+  <h2>Cómo comprar</h2>
+  <ol class="pasos">
+    <li><h3>Armá tu pedido</h3><p>Elegí viandas sueltas o packs y sumalas al carrito.</p></li>
+    <li><h3>Enviá por WhatsApp</h3><p>Completá tus datos y el pedido llega armado a nuestro chat.</p></li>
+    <li><h3>Coordinamos y enviamos</h3><p>Te confirmamos total, forma de pago y costo de envío.</p></li>
+  </ol>
+</div></section>
+
+<section id="preguntas"><div class="wrap">
+  <h2>Preguntas frecuentes</h2><p class="bajada">Si te queda alguna duda, escribinos.</p>
+  <details><summary>¿Hacen envíos a mi provincia?</summary><p>Sí, enviamos a todo el país. El costo y el plazo dependen de tu localidad y te los confirmamos por WhatsApp.</p></details>
+  <details><summary>¿Cómo se paga?</summary><p>En la web no se cobra nada. La forma de pago se coordina por WhatsApp.</p></details>
+  <details><summary>¿Cómo conservo y caliento las viandas?</summary><p>Seguí las indicaciones de cada envase. También podés consultarnos por WhatsApp.</p></details>
+</div></section>
+
+<section id="contacto"><div class="wrap">
+  <h2>Información de compra y contacto</h2>
+  <div class="datos">
+    <div><h3>Envíos</h3><p>Enviamos a todo el país. El costo y el plazo estimado dependen de tu localidad y te los informamos antes de que pagues.</p></div>
+    <div><h3>Cambios y reclamos</h3><p>Si tu pedido llega dañado, incompleto o con el envase abierto, escribinos por WhatsApp apenas lo recibas, con una foto.</p></div>
+    <div><h3>Contacto</h3><p id="contactoDatos"></p><p><a data-wa href="#">Escribinos por WhatsApp</a></p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>BSE · Buen Sabor Exquisito</strong><br>Envíos a todo el país</p>
+  <p id="datos"></p>
+  <p><a class="enlace" id="arrepentimiento" href="#">Botón de arrepentimiento</a></p>
+  <details><summary>Términos y condiciones</summary><p>El pedido enviado por WhatsApp es una solicitud: la compra se confirma cuando Buen Sabor Exquisito informa disponibilidad, precio final, costo de envío, plazo y forma de pago, y vos los aceptás. Las viandas son alimentos perecederos, por lo que el derecho de arrepentimiento puede no aplicar (art. 1116 del Código Civil y Comercial y Disposición 954/2025). Esto no afecta tus derechos ante productos en mal estado o distintos de lo pedido (Ley 24.240).</p></details>
+  <details><summary>Política de privacidad</summary><p>Los datos que completás en el pedido (nombre, dirección y aclaraciones) se usan solo para preparar y entregar tu compra, y se envían por WhatsApp a Buen Sabor Exquisito. El carrito se guarda en tu navegador. Si la publicidad está activa, Google puede usar cookies para medir los resultados de los anuncios. Podés pedirnos el acceso, la corrección o la eliminación de tus datos por WhatsApp.</p></details>
+</div></footer>
+
+<a class="flotante" data-wa href="#" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.200-.100-1.500-.700-1.700-.800s-.400-.100-.600.100l-.800 1c-.100.200-.300.200-.500.100-.700-.300-1.400-.700-2-1.300-.500-.500-1-1.100-1.400-1.700-.100-.200 0-.400.100-.500l.400-.400.200-.400v-.400l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500c-.200 0-.400.100-.700.300-.600.600-.900 1.300-.900 2.100.100.900.400 1.800 1 2.600 1.100 1.600 2.500 2.900 4.200 3.700 1.500.600 2.100.700 2.900.500.500-.100 1.500-.600 1.700-1.200s.200-1.100.200-1.200c-.100-.100-.200-.200-.400-.200z"/></svg>
+</a>
+
+<dialog id="carrito" aria-labelledby="tc">
+  <div class="panel">
+    <div class="cab"><h2 id="tc">Tu pedido</h2><button type="button" id="cerrar" aria-label="Cerrar">×</button></div>
+    <div id="lista"></div>
+    <div class="total"><span>Total</span><span id="total"></span></div>
+    <form id="form">
+      <label>Nombre y apellido<input name="nombre" required autocomplete="name"></label>
+      <label>Provincia<select name="provincia" id="provincia" required></select></label>
+      <label>Localidad<input name="localidad" required autocomplete="address-level2"></label>
+      <label>Código postal<input name="cp" required autocomplete="postal-code"></label>
+      <label>Dirección<input name="direccion" required autocomplete="street-address"></label>
+      <label>Aclaraciones (opcional)<textarea name="notas" rows="2"></textarea></label>
+      <button class="wa" type="submit">Enviar pedido por WhatsApp</button>
+      <p class="nota">No se cobra en la web. Coordinamos pago y envío por chat.</p>
+    </form>
+  </div>
+</dialog>
+<div class="aviso" id="aviso" role="status">Agregado al carrito</div>
+
+<script>
+/* ============ EDITÁ SOLO ESTE BLOQUE ============ */
+const CONFIG = {
+  whatsapp: "5491100000000",   // Tu número: 549 + característica sin 0 + número sin 15
+  googleAdsId: "",             // Ej: "AW-123456789"
+  conversionLabel: "",         // Etiqueta de la conversión de Google Ads
+  razonSocial: "",             // Nombre o razón social del titular
+  cuit: "",
+  domicilio: "",
+  email: "",
+  fotoPortada: ""              // Foto real de tus viandas, ej: "portada.jpg"
+};
+/* precio: en pesos, sin puntos. Con 0 se muestra "A confirmar".
+   imagen: nombre del archivo de tu foto (ej: "pollo1.jpg") o "" */
+const PRODUCTOS = [
+  {id:"c1",tipo:"carne",nombre:"Carne al horno con papas",desc:"Carne al horno con papas y cebolla.",precio:0,imagen:""},
+  {id:"c2",tipo:"carne",nombre:"Albóndigas en salsa con arroz",desc:"Albóndigas de carne en salsa de tomate.",precio:0,imagen:""},
+  {id:"p1",tipo:"pollo",nombre:"Pollo con vegetales",desc:"Pollo con zapallo, zanahoria y cebolla.",precio:0,imagen:""},
+  {id:"p2",tipo:"pollo",nombre:"Pollo a la mostaza con puré",desc:"Pollo en salsa de mostaza con puré de papa.",precio:0,imagen:""},
+  {id:"s1",tipo:"pasta",nombre:"Lasaña de carne y verdura",desc:"Capas de pasta, carne, espinaca y salsa.",precio:0,imagen:""},
+  {id:"s2",tipo:"pasta",nombre:"Ñoquis con salsa bolognesa",desc:"Ñoquis de papa con salsa de carne.",precio:0,imagen:""},
+  {id:"v1",tipo:"veggie",nombre:"Tarta de verduras",desc:"Tarta de acelga, cebolla y queso.",precio:0,imagen:""},
+  {id:"v2",tipo:"veggie",nombre:"Guiso de lentejas vegetariano",desc:"Lentejas con zapallo, zanahoria y morrón.",precio:0,imagen:""},
+  {id:"k1",tipo:"pack",nombre:"Pack 7 viandas",desc:"Surtido a elección para una semana.",precio:0,imagen:""},
+  {id:"k2",tipo:"pack",nombre:"Pack 14 viandas",desc:"Surtido a elección para dos semanas.",precio:0,imagen:""}
+];
+/* ================================================ */
+
+const $ = s => document.querySelector(s);
+const TIPOS = {carne:"Carne",pollo:"Pollo",pasta:"Pastas",veggie:"Vegetarianas",pack:"Pack"};
+const plata = n => "$ " + n.toLocaleString("es-AR");
+let carrito = {};
+try { carrito = JSON.parse(localStorage.getItem("bse")) || {}; } catch(e) {}
+for (const id in carrito) if (!PRODUCTOS.some(p => p.id === id)) delete carrito[id];
+
+if (CONFIG.googleAdsId) {
+  const s = document.createElement("script");
+  s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.googleAdsId;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag("js", new Date()); gtag("config", CONFIG.googleAdsId);
+}
+function conversion() {
+  if (window.gtag && CONFIG.conversionLabel)
+    gtag("event","conversion",{send_to: CONFIG.googleAdsId + "/" + CONFIG.conversionLabel});
+}
+const linkWa = t => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t);
+
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = linkWa("Hola BSE, quiero consultar por las viandas.");
+  a.target = "_blank"; a.rel = "noopener";
+  a.addEventListener("click", conversion);
+});
+
+function catalogo(f) {
+  $("#grilla").innerHTML = PRODUCTOS.filter(p => f === "todas" || p.tipo === f).map(p => `
+    <article class="card">
+      ${p.imagen ? `<img class="foto" src="${p.imagen}" alt="${p.nombre}" loading="lazy">` : ""}
+      <div class="info"><span class="tipo">${TIPOS[p.tipo]}</span><h3>${p.nombre}</h3><p>${p.desc}</p>
+        <span class="precio">${p.precio ? plata(p.precio) : "Consultar precio"}</span>
+        <button type="button" data-add="${p.id}">Agregar al carrito</button></div>
+    </article>`).join("");
+}
+
+function pintar() {
+  const items = PRODUCTOS.filter(p => carrito[p.id]);
+  $("#contador").textContent = items.reduce((n,p) => n + carrito[p.id], 0);
+  $("#lista").innerHTML = items.length ? items.map(p => `
+    <div class="item"><div>${p.nombre}<small>${p.precio ? plata(p.precio * carrito[p.id]) : "A confirmar"}</small></div>
+      <div class="cant">
+        <button type="button" data-menos="${p.id}" aria-label="Quitar uno de ${p.nombre}">−</button>
+        <b>${carrito[p.id]}</b>
+        <button type="button" data-add="${p.id}" aria-label="Sumar uno de ${p.nombre}">+</button>
+      </div></div>`).join("") : "<p>Tu carrito está vacío. Sumá viandas desde el menú.</p>";
+  $("#total").textContent = totalTexto(items);
+  $("#form").hidden = !items.length;
+  try { localStorage.setItem("bse", JSON.stringify(carrito)); } catch(e) {}
+}
+function totalTexto(items) {
+  if (!items.length) return plata(0);
+  return items.every(p => p.precio) ? plata(items.reduce((t,p) => t + p.precio * carrito[p.id], 0)) : "A confirmar";
+}
+
+let timer;
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.add) {
+    carrito[b.dataset.add] = (carrito[b.dataset.add] || 0) + 1; pintar();
+    if (!$("#carrito").open) {
+      $("#aviso").classList.add("ver"); clearTimeout(timer);
+      timer = setTimeout(() => $("#aviso").classList.remove("ver"), 1500);
+    }
+  }
+  if (b.dataset.menos) {
+    if (--carrito[b.dataset.menos] <= 0) delete carrito[b.dataset.menos];
+    pintar();
+  }
+  if (b.dataset.f) {
+    document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    catalogo(b.dataset.f);
+  }
+});
+$("#abrir").onclick = () => $("#carrito").showModal();
+$("#cerrar").onclick = () => $("#carrito").close();
+$("#carrito").onclick = e => { if (e.target.id === "carrito") e.target.close(); };
+
+$("#provincia").innerHTML = '<option value="">Elegí tu provincia</option>' +
+  ["Buenos Aires","CABA","Catamarca","Chaco","Chubut","Córdoba","Corrientes","Entre Ríos","Formosa","Jujuy","La Pampa","La Rioja","Mendoza","Misiones","Neuquén","Río Negro","Salta","San Juan","San Luis","Santa Cruz","Santa Fe","Santiago del Estero","Tierra del Fuego","Tucumán"]
+  .map(p => `<option>${p}</option>`).join("");
+
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const items = PRODUCTOS.filter(p => carrito[p.id]);
+  const msg = ["Hola BSE, quiero hacer este pedido:", "",
+    ...items.map(p => `• ${carrito[p.id]} x ${p.nombre}` + (p.precio ? ` (${plata(p.precio * carrito[p.id])})` : "")),
+    "", "Total: " + totalTexto(items) + " (sin envío)", "",
+    "Nombre: " + d.nombre, "Dirección: " + d.direccion,
+    `Localidad: ${d.localidad} (CP ${d.cp}), ${d.provincia}`,
+    d.notas ? "Aclaraciones: " + d.notas : ""].join("\n").trim();
+  conversion();
+  const url = linkWa(msg);
+  const w = window.open(url, "_blank");
+  if (w) w.opener = null; else location.href = url;
+});
+
+const unir = a => a.filter(Boolean).join(" · ");
+$("#datos").textContent = unir([CONFIG.razonSocial, CONFIG.cuit && "CUIT " + CONFIG.cuit, CONFIG.domicilio]);
+$("#contactoDatos").textContent = unir([CONFIG.razonSocial, CONFIG.domicilio, CONFIG.email]);
+if (CONFIG.fotoPortada) {
+  const img = document.createElement("img");
+  img.src = CONFIG.fotoPortada; img.alt = "Viandas Buen Sabor Exquisito";
+  $("#portada").replaceWith(img);
+}
+const arr = $("#arrepentimiento");
+arr.href = linkWa("Hola BSE, quiero ejercer el derecho de arrepentimiento sobre mi compra.");
+arr.target = "_blank"; arr.rel = "noopener";
+catalogo("todas"); pintar();
+</script>
+</body>
+</html>
